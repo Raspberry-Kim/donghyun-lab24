@@ -1277,7 +1277,7 @@ html{touch-action:manipulation}.stage-full,.board-stage,.touchpad,.dpad,.pad-key
     if (!d) throw new Error('그림 없음: ' + name);
     const n = d.o.boil == null ? 2 : d.o.boil, frames = [];
     for (let i = 0; i < n; i++) {
-      // 윤곽은 같은 씨앗으로 그리고, 두 번째 장은 선 흔들림만 다르게 한다 (손그림 떨림)
+      // 윤곽은 같은 시드로 그리고, 두 번째 장은 선 흔들림만 다르게 한다 (손그림 떨림)
       const pen = new Pen(d.w, d.h, hash(name) + i * 7919, { flipY: d.o.flipY, k: d.o.k, noFill: d.o.noFill, ink: d.o.ink, zoom: d.o.zoom, bold: d.o.bold });
       pen.lay = RNG(hash(name) ^ 0x51ed);
       d.fn(pen, i);
