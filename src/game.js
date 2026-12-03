@@ -1,6 +1,6 @@
 /* 동현디 모의: 혈당 · 인슐린 · 음식 · 운동 · 케톤.
    숫자(혈당·인슐린·위 속 탄수화물·케톤)는 식으로 셈하고, 혈액 방의 입자는 그 숫자를 따라 그린다.
-   1걸음 = 0.04분. 속도는 한 걸음에 셈하는 횟수다: 1배속 한 번(1초에 2.4분) · 2배속 두 번(기본, 4.8분) · 4배속 네 번(9.6분). */
+   1틱 = 0.04분. 속도는 한 틱에 셈하는 횟수다: 1배속 한 번(1초에 2.4분) · 2배속 두 번(기본, 4.8분) · 4배속 네 번(9.6분). */
 (function () {
   'use strict';
   const root = typeof window !== 'undefined' ? window : globalThis;
@@ -103,7 +103,7 @@
   G.calm = function () { if (this.rate > K.RATE0) this.rate = K.RATE0; };
   G.say = function (s) { this.note = s; this.noteT = 150; };
 
-  /* ── 한 걸음 ── */
+  /* ── 한 틱 ── */
   G.update = function () {
     this.n++; this.modeT++;
     if (this.noteT > 0) this.noteT--; if (this.pulse > 0) this.pulse--; if (this.sip > 0) this.sip--;
@@ -293,7 +293,7 @@
   };
 
   /* ── 저장·불러오기 ── 스테이지에서 다시 만들 수 있는 것(S·운동 시간표)은 담지 않는다 */
-  const SKIP = { S: 1, sfx: 1, rng: 1, dial: 1, ex: 1, speed: 1 };      // speed는 걸음마다 다시 정한다
+  const SKIP = { S: 1, sfx: 1, rng: 1, dial: 1, ex: 1, speed: 1 };      // speed는 틱마다 다시 정한다
   G.save = function () {
     const o = {};
     for (const k in this) if (Object.prototype.hasOwnProperty.call(this, k) && !SKIP[k] && typeof this[k] !== 'function') o[k] = this[k];

@@ -327,7 +327,7 @@ function fit() {
   canvas.style.width = Math.floor(Math.min(w, maxH * ratio)) + 'px';
 }
 
-/* ---------- 한 걸음 ---------- */
+/* ---------- 한 틱 ---------- */
 function press(id) { R.press = id; R.pressT = 14; }
 function step() {
   A.t++; if (R.pressT > 0) R.pressT--;
@@ -367,7 +367,7 @@ function stepGame() {
   } else { g.autoPlay(HOW); if (g.mode === 'play') g.rate = 4; }
   g.update(); observe(); if (g.n % 6 === 0 || g.mode !== 'play') hud();
 }
-/* 눈금 판: 자는 누르거나 끌어서, 걸음 버튼은 누르는 대로, 취소와 맞는다는 그 위에서 떼어야 듣는다 */
+/* 눈금 판: 자는 누르거나 끌어서, 증감 버튼은 누르는 대로, 취소와 맞는다는 그 위에서 떼어야 듣는다 */
 function dialInput(g, inp) {
   const D = UI.dial;
   if (inp.press) {
@@ -417,7 +417,7 @@ function draw() {
   if (menu) R.wash(0.38);
 }
 
-/* ---------- 돌리기: 1초에 60걸음 ---------- */
+/* ---------- 돌리기: 1초에 60틱 ---------- */
 let fN = 0, fT = 0;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -434,7 +434,7 @@ function frame(now) {
   }
   const t1 = performance.now(); draw(); A.st.draw = A.st.draw * 0.95 + (performance.now() - t1) * 0.05;
   if (A.debug) {
-    fN++; if (now - fT > 500) { A.st.fps = fN * 1000 / (now - fT); fN = 0; fT = now; const g = A.g, el = $('#dbg'); if (el) el.textContent = A.st.fps.toFixed(0) + ' fps · 걸음 ' + A.st.step.toFixed(2) + 'ms · 그리기 ' + A.st.draw.toFixed(2) + 'ms' + (g ? ' · 포도당 ' + g.glu.length + ' · 열쇠 ' + g.keys.length + ' · 케톤 ' + g.kets.length : ''); }
+    fN++; if (now - fT > 500) { A.st.fps = fN * 1000 / (now - fT); fN = 0; fT = now; const g = A.g, el = $('#dbg'); if (el) el.textContent = A.st.fps.toFixed(0) + ' fps · 틱 ' + A.st.step.toFixed(2) + 'ms · 그리기 ' + A.st.draw.toFixed(2) + 'ms' + (g ? ' · 포도당 ' + g.glu.length + ' · 열쇠 ' + g.keys.length + ' · 케톤 ' + g.kets.length : ''); }
   }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { IN.clear(); if (inGame() && !A.auto && !menu) mainMenu(); } last = 0; });   /* 다른 탭을 보는 동안 멈추고, 돌아오면 멈춤 메뉴가 떠 있다 */

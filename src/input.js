@@ -47,7 +47,7 @@
     cv.addEventListener('contextmenu', e => e.preventDefault());
   }
   Input.prototype.frame = function () { };
-  /* 한 걸음이 끝나면 '방금 눌림 · 방금 뗌'을 지운다 */
+  /* 한 틱이 끝나면 '방금 눌림 · 방금 뗌'을 지운다 */
   Input.prototype.endStep = function () { const s = this.s; s.press = null; s.release = null; s.pauseEdge = false; };
   DS.Input = Input;
 })();
