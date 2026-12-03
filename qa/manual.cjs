@@ -30,7 +30,7 @@ const path = require('path'), fs = require('fs');
   // 끌기
   let p = await pt(rx(2), D.r.ly); await pg.mouse.move(p[0], p[1]); await pg.mouse.down(); let q = await pt(rx(7.5), D.r.ly + 10); await pg.mouse.move(q[0], q[1], { steps: 8 }); await pg.waitForTimeout(120); want('끌어서 7.5', (await st()).dial, 7.5);
   q = await pt(300, D.r.ly); await pg.mouse.move(q[0], q[1], { steps: 4 }); await pg.waitForTimeout(120); want('자 밖 오른쪽은 15', (await st()).dial, 15); await pg.mouse.up(); await pg.waitForTimeout(100);
-  // 걸음 버튼
+  // 증감 버튼
   const step = async id => tap(...mid(D.steps.find(z => z.id === id)));
   await step('p1'); want('15에서 +1', (await st()).dial, 15);
   await tap(rx(4), D.r.ly - 4); await step('ph'); want('4 +0.5', (await st()).dial, 4.5); await step('p1'); want('+1', (await st()).dial, 5.5); await step('mh'); want('−0.5', (await st()).dial, 5); await step('m1'); want('−1', (await st()).dial, 4);

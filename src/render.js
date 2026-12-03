@@ -12,7 +12,7 @@
     juice: { x: 8, y: 348, w: 60, h: 68 }, ins: { x: 76, y: 348, w: 88, h: 68 },
     rates: [{ id: 'r1', r: 1, x: 172, y: 348, w: 60, h: 20 }, { id: 'r2', r: 2, x: 172, y: 372, w: 60, h: 20 }, { id: 'r4', r: 4, x: 172, y: 396, w: 60, h: 20 }],      // 속도 셋: 1배속 · 2배속(기본) · 4배속
     start: { x: 50, y: 300, w: 140, h: 40 },
-    /* 눈금 판: 자(0~15단위) · 걸음 버튼 넷 · 취소 · 맞는다 */
+    /* 눈금 판: 자(0~15단위) · 증감 버튼 넷 · 취소 · 맞는다 */
     dial: {
       panel: { x: 6, y: 246, w: 228, h: 170 },
       ruler: { x: 12, y: 298, w: 216, h: 50, x0: 23, x1: 217, ly: 322 },
@@ -252,7 +252,7 @@
       if (whole) T(String(i / 2), x, y + (five ? 8 : 7.6), five ? 8.6 : 6.8, 'center', five ? 0.95 : 0.75);
     }
     this.stroke([[px, y - 13], [px - 3.6, y - 20.5], [px + 3.6, y - 20.5], [px, y - 13]], 0.9, 0.95); this.shade(px - 0.5, y - 13, 1, 13, 0.55);
-    /* 걸음 버튼: 부호는 연필 선으로 긋는다 */
+    /* 증감 버튼: 부호는 연필 선으로 긋는다 */
     for (const b of D.steps) {
       const on = pr === b.id, off = b.du < 0 ? d.u <= 0 : d.u >= K.DIAL_MAX, a = off ? 0.35 : 0.9, lab = Math.abs(b.du) === 1 ? '1' : '0.5', lw = this.width(lab, 12), cx = b.x + b.w / 2, cy = b.y + b.h / 2 + 0.5, sx = cx - (lw + 9) / 2 + 3;
       if (on) this.shade(b.x, b.y, b.w, b.h, 0.12);
